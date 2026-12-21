@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 13+ sistemos nustatymuose – programos kalba (Lang: lietuvių / anglų; programoje „Automatiškai“ seka ją). -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="lt" />
+    <locale android:name="en" />
+</locale-config>

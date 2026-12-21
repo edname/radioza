@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Naktinis telefono režimas: tamsi paleidimo tema (kaip iki šviesios temos – Theme.Material.NoActionBar). -->
+<resources>
+    <style name="RadioZA" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/radioza_dark_bg</item>
+    </style>
+</resources>

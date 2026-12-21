@@ -1,0 +1,95 @@
+/* Tema.
+   Tamsi paletė – :root (ir .dark – sritys, kurios lieka tamsios abiejose temose: pilnas grotuvas,
+   mini grotuvas ant viršelio spalvos, Geek „terminalas“). Šviesi – data-theme=light; ją pagal pasirinkimą
+   arba sistemos temą nustato public/theme.js (prieš pirmą piešimą) ir lib/theme.svelte.ts. */
+:root, .dark {
+  color-scheme: dark;
+  --bg: #000;
+  --panel: #121212;
+  --card: #1f1f1f;
+  --hover: #2a2a2a;
+  --active: #333;
+  --line: #2a2a2a;
+  --text: #fff;
+  --dim: #b3b3b3;
+  --faint: #6f6f6f;           /* dar blankesnis tekstas (privatumas, nuorodos) */
+  --accent: #ff7a45;          /* užpildas (su juodu tekstu/ikona ant jo) */
+  --accent-text: #ff7a45;     /* akcentinis tekstas ant fono */
+  --btn: #fff;                /* pagrindinis „piliulės“ mygtukas */
+  --on-btn: #000;
+  --btn-accent: #b5461a;      /* akcentinis tekstas ant --btn (pranešimo „Atšaukti“) */
+  --menu: #282828;            /* iškylantys meniu, dialogai, atnaujinimo piliulė */
+  --menu-hover: #3e3e3e;
+  --menu-field: #3a3a3a;      /* įvesties laukas / rėmelis ant --menu */
+  --menu-ring: transparent;   /* meniu kraštas (šviesioje – plonas) */
+  --field: #242424;           /* paieškos laukeliai */
+  --input: #121212;           /* formų laukai (prisijungimas) */
+  --msearch: #fff;            /* paieškos laukelis telefone */
+  --on-msearch: #121212;
+  --outline: #777;            /* kontūriniai mygtukai */
+  --outline-2: #727272;
+  --track: #4d4d4d;           /* slankiklio takelis, skirtukai */
+  --scroll: #555;
+  --round: rgba(0, 0, 0, .7); /* apvalūs viršutinės juostos mygtukai */
+  --shadow: rgba(0, 0, 0, .5);
+  --shadow-menu: rgba(0, 0, 0, .4);
+  --scrim: rgba(0, 0, 0, .7);
+  --danger: #ff8a8a;
+  --warn: #ffc46b;
+  --wash: 100%;               /* kiek spalvotos antraštės spalvos (šviesioje – pastelė) */
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #fff;
+  --panel: #f6f6f6;
+  --card: #ececec;
+  --hover: #e6e6e6;
+  --active: #dcdcdc;
+  --line: #dedede;
+  --text: #121212;
+  --dim: #5f5f5f;
+  --faint: #7c7c7c;
+  --accent-text: #c9491a;
+  --btn: #121212;
+  --on-btn: #fff;
+  --btn-accent: #ff8a5c;
+  --menu: #fff;
+  --menu-hover: #efefef;
+  --menu-field: #f2f2f2;
+  --menu-ring: rgba(0, 0, 0, .08);
+  --field: #e9e9e9;
+  --input: #fff;
+  --msearch: #ececec;
+  --on-msearch: #121212;
+  --outline: #8f8f8f;
+  --outline-2: #8f8f8f;
+  --track: #cdcdcd;
+  --scroll: #c4c4c4;
+  --round: rgba(0, 0, 0, .07);
+  --shadow: rgba(0, 0, 0, .16);
+  --shadow-menu: rgba(0, 0, 0, .16);
+  --scrim: rgba(0, 0, 0, .4);
+  --danger: #c62828;
+  --warn: #9a5800;
+  --wash: 42%;
+}
+.dark { color: var(--text); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+  font: 16px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--accent); color: #000; }
+
+input[type=range] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; cursor: pointer;
+  background: linear-gradient(90deg, var(--text) var(--v, 50%), var(--track) var(--v, 50%)); }
+input[type=range]:hover { background: linear-gradient(90deg, var(--accent) var(--v, 50%), var(--track) var(--v, 50%)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--text); opacity: 0; }
+input[type=range]:hover::-webkit-slider-thumb { opacity: 1; }
+input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: var(--text); }
+
+/* Serverio aprašas paieškai (lib/ssr.svelte.ts): kol programėlė kraunasi – paslėptas, be JavaScript – matomas. */
+.js #ssr { display: none; }
+#ssr { max-width: 800px; margin: 0 auto; padding: 24px; max-height: 100vh; overflow-y: auto; }

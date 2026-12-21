@@ -1,0 +1,39 @@
+# RadioZA on your own server (docs/selfhost.md).
+#   Home network:        docker compose up -d            → http://<this computer>:8090
+#   Internet with HTTPS: DOMAIN=radio.example.com docker compose --profile https up -d
+services:
+  radioza:
+    build: .
+    restart: unless-stopped
+    ports: ["${RADIOZA_BIND:-0.0.0.0}:8090:8090"]
+    volumes: [radioza:/data]
+    environment:
+      RADIOZA_SITE: ${RADIOZA_SITE:-http://localhost:8090}
+      RADIOZA_SIGNUP: ${RADIOZA_SIGNUP:-1}
+      RADIOZA_TRUST_PROXY: ${RADIOZA_TRUST_PROXY:-0}
+      RADIOZA_TZ: ${RADIOZA_TZ:-UTC}
+      RADIOZA_MAX_STATIONS: ${RADIOZA_MAX_STATIONS:-300}
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    configs: [{source: caddyfile, target: /etc/caddy/Caddyfile}]
+    volumes: [caddy:/data]
+
+configs:
+  caddyfile:
+    content: |
+      ${DOMAIN:-localhost} {
+        encode zstd gzip
+        reverse_proxy radioza:8090 {
+          flush_interval -1
+        }
+      }
+
+volumes:
+  radioza:
+  caddy:

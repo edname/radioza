@@ -1,0 +1,24 @@
+# Personal notes, deployment and test data – never published
+/private/
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets and signing
+.env*
+local.properties
+*.keystore
+*.jks
+
+# Build output
+node_modules/
+dist/
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# Editors and systems
+.idea/
+*.iml
+.DS_Store

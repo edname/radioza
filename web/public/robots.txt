@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /v1/stream/
+Disallow: /v1/events
+
+Sitemap: https://radioza.lt/sitemap.xml

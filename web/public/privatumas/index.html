@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RadioZA – privatumo politika / Privacy policy</title>
+<meta name="description" content="Kokius duomenis renka RadioZA (radioza.lt ir Android programa), kam jie naudojami ir kaip ištrinti paskyrą.">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Privatumo politika (Google Play reikalavimas ir BDAR). Paprastas puslapis be
+     web grotuvo karkaso, kad atsidarytų be JavaScript. Keičiant duomenų tvarkymą – atnaujinti ir šį puslapį (docs/accounts.md „Deleting an account“). -->
+<style>
+  :root { color-scheme: dark; --bg: #121212; --card: #1e1e1e; --line: #2a2a2a; --text: #fff; --dim: #a7a7a7; --accent: #ff7a45; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+  .logo svg { width: 52px; height: 52px; padding: 10px; border-radius: 14px; background: #1f4fd1; flex: none; }
+  .logo b { font-size: 36px; line-height: 1.1; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+  h1 { font-size: 28px; margin: 32px 0 4px; }
+  h2 { font-size: 20px; margin: 30px 0 8px; }
+  p, li { color: #e6e6e6; }
+  ul { padding-left: 22px; }
+  li { margin: 5px 0; }
+  a { color: var(--accent); }
+  .date { color: var(--dim); font-size: 14px; margin: 0; }
+  .lang { color: var(--dim); font-size: 14px; }
+  .box { background: var(--card); border-left: 3px solid var(--accent); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  code { font-size: 14px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 8px; }
+  footer { color: #6f6f6f; font-size: 13px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+    </svg>
+    <b>Radio<span>ZA</span></b>
+  </a>
+
+  <h1>Privatumo politika</h1>
+  <p class="date">Galioja nuo 2026-12-07</p>
+  <p class="lang"><a href="#en">English version below</a></p>
+
+  <p>RadioZA – pasaulio radijo grotuvas svetainėje <a href="https://radioza.lt">radioza.lt</a> ir Android programa
+    (taip pat Android Auto). Čia aprašyta, kokius duomenis renkame, kam jie reikalingi ir kaip juos ištrinti.
+    Klausimai – <a href="mailto:info@radioza.lt">info@radioza.lt</a>.</p>
+
+  <div class="box"><b>Trumpai:</b> reklamų, reklaminio sekimo ir analitikos įrankių (Google Analytics, Firebase ir pan.) nėra.
+    Duomenų neparduodame ir neperduodame reklamai. Klausytis galima be paskyros.</div>
+
+  <h2>Klausantis be paskyros</h2>
+  <ul>
+    <li><b>Svetainė</b> naršyklėje laiko techninį slapuką <code>rz</code> (atsitiktinis identifikatorius, kad svetainė galėtų
+      naudotis mūsų serveriu) ir naršyklės atmintyje (<code>localStorage</code>) – mėgstamas, grojaraščius, neseniai klausytas
+      stotis ir nustatymus. Jie lieka tavo naršyklėje.</li>
+    <li><b>Android programa</b> sukuria atsitiktinį įdiegimo identifikatorių ir siunčia jį mūsų serveriui kartu su grojimo
+      užklausomis. Mėgstamos ir grojaraščiai laikomi telefone.</li>
+    <li><b>Serveris skaičiuoja</b>, kurios stotys klausomos (populiariausių sąrašui), kiek iš viso klausytojų būna per dieną, ir stočių kokybę (ar stotis pradėjo groti,
+      kiek laiko užtruko, ar strigo). Klausytojas atpažįstamas pagal aukščiau minėtą identifikatorių arba, jei jo nėra, pagal
+      IP adresą ir naršyklės pavadinimą. Šis atpažinimas naudojamas tik sumoms suskaičiuoti: kasdien keičiama
+      „druska“, o išsaugomos tik paros sumos, ne tai, ką klausė konkretus žmogus.</li>
+    <li><b>IP adresas</b> naudojamas serverio atmintyje apsaugai nuo piktnaudžiavimo (pvz. per daug prisijungimo bandymų).
+      Serverio žurnaluose klientų IP adresų nerašome.</li>
+    <li>Serveris įsimena stočių neseniai grotas dainas (pavadinimus) – tai stoties, ne asmens duomenys.</li>
+  </ul>
+
+  <h2>Paskyra (nebūtina)</h2>
+  <p>Paskyra reikalinga tik tam, kad mėgstamos ir grojaraščiai būtų bendri keliuose įrenginiuose. Saugome:</p>
+  <ul>
+    <li>el. pašto adresą ir slaptažodžio maišą (pats slaptažodis nesaugomas; PBKDF2-SHA256);</li>
+    <li>biblioteką – mėgstamas stotis, grojaraščius, iki 50 neseniai klausytų stočių, sekamus viešus grojaraščius;</li>
+    <li>pasirinktą rodomą vardą (jei jį nustatei) – jis matomas prie tavo <b>viešų</b> grojaraščių. El. pašto adresas
+      niekada nerodomas kitiems;</li>
+    <li>prisijungimo sesijas (įrenginio tipas – web ar programa; sesijos baigiasi po 400 dienų nenaudojimo);</li>
+    <li>paskyros sukūrimo laiką.</li>
+  </ul>
+  <p>Laiškus (pasisveikinimą po registracijos ir slaptažodžio atkūrimą) siunčiame iš <code>noreply@radioza.lt</code>.
+    Naujienlaiškių ir reklaminių laiškų nesiunčiame.</p>
+
+  <h2 id="istrynimas">Paskyros ir duomenų ištrynimas</h2>
+  <div class="box">
+    <p style="margin-top:0"><b>Kaip ištrinti paskyrą:</b></p>
+    <ul>
+      <li><b>Svetainėje:</b> prisijunk ir atidaryk <a href="/#/istrinti-paskyra">radioza.lt/#/istrinti-paskyra</a>
+        (arba paskyros meniu viršuje dešinėje → „Ištrinti paskyrą“), įvesk slaptažodį ir patvirtink.</li>
+      <li><b>Android programoje:</b> Biblioteka → paskyra → „Ištrinti paskyrą“, įvesk slaptažodį ir patvirtink.</li>
+      <li><b>Laišku:</b> parašyk į <a href="mailto:info@radioza.lt">info@radioza.lt</a> iš paskyros el. pašto adreso –
+        ištrinsime per 30 dienų.</li>
+    </ul>
+    <p style="margin-bottom:0">Ištrynus iškart ir visam laikui pašalinami: el. paštas, slaptažodžio maišas, rodomas vardas,
+      visa biblioteka, vieši grojaraščiai, sekimai ir visos sesijos. Atkurti nebus galima. Lieka tik anoniminės stočių
+      statistikos sumos, kuriose tavęs atpažinti neįmanoma. Duomenys, laikomi pačiame įrenginyje (naršyklėje ar telefone),
+      ištrinami atsijungus, išvalius naršyklės duomenis arba pašalinus programą.</p>
+  </div>
+
+  <h2>Trečiosios šalys</h2>
+  <ul>
+    <li><b>Radijo stotys.</b> Garsas ir stočių logotipai ateina iš pačių stočių serverių (arba per mūsų serverį). Kai jungiamasi
+      tiesiogiai, stotis mato tavo IP adresą – tai jų atsakomybė.</li>
+    <li><b>Radio Browser</b> (<a href="https://www.radio-browser.info/" rel="noopener">radio-browser.info</a>) – atviras stočių
+      katalogas, į kurį svetainė ir programa kreipiasi tiesiogiai.</li>
+    <li><b>Hetzner Online GmbH</b> (Vokietija) – serverio nuoma; <b>Hostinger</b> – el. laiškų siuntimas.</li>
+    <li><b>GitHub</b> – ten laikomi programos APK failai ir kodas; atsisiunčiant GitHub mato tavo IP adresą.</li>
+    <li>Nuoroda „Paremti“ veda į Buy Me a Coffee – ten galioja jų privatumo politika.</li>
+  </ul>
+
+  <h2>Teisinis pagrindas ir tavo teisės</h2>
+  <p>Duomenis tvarkome, kad veiktų tavo pasirinkta paslauga (sutartis) ir kad apsaugotume paslaugą nuo piktnaudžiavimo
+    bei suprastume, kurios stotys veikia gerai (teisėtas interesas). Turi teisę susipažinti su savo duomenimis, juos ištaisyti,
+    ištrinti, apriboti ar perkelti, nesutikti su tvarkymu ir pateikti skundą Valstybinei duomenų apsaugos inspekcijai
+    (<a href="https://vdai.lrv.lt" rel="noopener">vdai.lrv.lt</a>). Kreipkis <a href="mailto:info@radioza.lt">info@radioza.lt</a>.</p>
+
+  <h2>Vaikai</h2>
+  <p>RadioZA nėra skirta vaikams iki 13 metų, ir sąmoningai jų duomenų nerenkame.</p>
+
+  <h2>Pakeitimai</h2>
+  <p>Pasikeitus duomenų tvarkymui, atnaujinsime šį puslapį ir datą viršuje.</p>
+
+  <hr>
+
+  <h1 id="en">Privacy policy</h1>
+  <p class="date">Effective 7 December 2026</p>
+
+  <p>RadioZA is a world radio player at <a href="https://radioza.lt">radioza.lt</a> and an Android app (including Android Auto).
+    Contact: <a href="mailto:info@radioza.lt">info@radioza.lt</a>.</p>
+
+  <div class="box"><b>In short:</b> no ads, no ad tracking and no analytics SDKs (Google Analytics, Firebase, etc.).
+    We do not sell or share data for advertising. You can listen without an account.</div>
+
+  <h2>Listening without an account</h2>
+  <ul>
+    <li><b>Website:</b> a technical cookie <code>rz</code> (random ID so the site can use our server) and browser storage
+      (<code>localStorage</code>) for favourites, playlists, recently played stations and settings. These stay in your browser.</li>
+    <li><b>Android app:</b> a random installation ID sent to our server with playback requests. Favourites and playlists are
+      stored on the phone.</li>
+    <li><b>Our server counts</b> which stations are listened to (for the top charts), how many listeners there are per day in total, and station quality (whether a station
+      started, how long it took, whether it stalled). Listeners are recognised by the ID above or, if absent, by IP address and
+      browser name, only to compute totals: a salt changes daily, and only daily totals are kept, not what a
+      particular person listened to.</li>
+    <li><b>IP addresses</b> are used in server memory for abuse protection (e.g. too many login attempts). We do not write
+      client IP addresses to server logs.</li>
+    <li>The server remembers recently played song titles per station – station data, not personal data.</li>
+  </ul>
+
+  <h2>Account (optional)</h2>
+  <p>An account only syncs your library between devices. We store: e-mail address and a password hash (PBKDF2-SHA256; the password
+    itself is not stored); your library (favourite stations, playlists, up to 50 recently played stations, followed public playlists);
+    an optional display name shown next to your <b>public</b> playlists (your e-mail is never shown to others); login sessions
+    (device type; expire after 400 days of inactivity); account creation time. We send only a welcome e-mail and password reset
+    e-mails from <code>noreply@radioza.lt</code> – no newsletters or marketing.</p>
+
+  <h2 id="delete">Deleting your account and data</h2>
+  <div class="box">
+    <ul style="margin-top:0">
+      <li><b>Website:</b> sign in and open <a href="/#/istrinti-paskyra">radioza.lt/#/istrinti-paskyra</a> (or the account menu,
+        top right → “Ištrinti paskyrą” / Delete account), enter your password and confirm.</li>
+      <li><b>Android app:</b> Library → account → “Ištrinti paskyrą” (Delete account), enter your password and confirm.</li>
+      <li><b>By e-mail:</b> write to <a href="mailto:info@radioza.lt">info@radioza.lt</a> from your account e-mail address – we
+        will delete it within 30 days.</li>
+    </ul>
+    <p style="margin-bottom:0">Deletion immediately and permanently removes your e-mail, password hash, display name, whole library,
+      public playlists, follows and all sessions. It cannot be undone. Only anonymous per-station statistics remain, which cannot
+      identify you. Data stored on your device is removed when you sign out, clear browser data or uninstall the app.</p>
+  </div>
+
+  <h2>Third parties</h2>
+  <ul>
+    <li><b>Radio stations:</b> audio and station logos come from the stations' own servers (or via our server). When connecting
+      directly, the station sees your IP address.</li>
+    <li><b>Radio Browser</b> (<a href="https://www.radio-browser.info/" rel="noopener">radio-browser.info</a>) – open station
+      directory queried directly by the website and app.</li>
+    <li><b>Hetzner Online GmbH</b> (Germany) – server hosting; <b>Hostinger</b> – e-mail delivery.</li>
+    <li><b>GitHub</b> hosts the app's APK files and the source code; GitHub sees your IP address when you download.</li>
+    <li>The “Support” link leads to Buy Me a Coffee, which has its own privacy policy.</li>
+  </ul>
+
+  <h2>Legal basis and your rights</h2>
+  <p>We process data to provide the service you chose (contract) and to protect the service and understand which stations work well
+    (legitimate interest). Under the GDPR you may access, correct, delete, restrict or port your data, object to processing, and
+    complain to the Lithuanian data protection authority (<a href="https://vdai.lrv.lt" rel="noopener">vdai.lrv.lt</a>).
+    Contact <a href="mailto:info@radioza.lt">info@radioza.lt</a>.</p>
+
+  <h2>Children</h2>
+  <p>RadioZA is not directed at children under 13 and we do not knowingly collect their data.</p>
+
+  <footer>Stočių katalogas – Radio Browser. Radijo stočių turinys priklauso jų savininkams. / Station content belongs to its owners.</footer>
+</main>
+</body>
+</html>

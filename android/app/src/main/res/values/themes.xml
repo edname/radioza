@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Paleidimo lango (prieš MainActivity piešimą) tema pagal telefono režimą: dieną – šviesi, naktį (values-night) – tamsi,
+  kad nemirgėtų. Programoje pasirinkta tema (lt.radioza.Theme) nustatoma kode – MainActivity.onCreate setTheme().
+-->
+<resources>
+    <style name="RadioZA" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+    </style>
+    <!-- Tamsios temos fonas (Palette.background) – values-night paleidimo langui. -->
+    <color name="radioza_dark_bg">#FF121212</color>
+</resources>
