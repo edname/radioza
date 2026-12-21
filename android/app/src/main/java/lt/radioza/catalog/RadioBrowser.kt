@@ -16,7 +16,7 @@ import java.net.URLEncoder
  * Tinklo funkcijos blokuoja – kviesti ne pagrindinėje gijoje; be interneto grąžina null.
  */
 object RadioBrowser {
-    const val USER_AGENT = "AZRadio/0.37"
+    const val USER_AGENT = "AZRadio/0.38"
     /** Atsarginiai serveriai, jei DNS „all.api.radio-browser.info“ nepasiekiamas. */
     private val FALLBACK_SERVERS = listOf("de1", "nl1", "at1", "de2", "fi1").map { "$it.api.radio-browser.info" }
     private const val COMMON = "hidebroken=true&order=clickcount&reverse=true"

@@ -29,8 +29,8 @@ android {
         applicationId = "lt.androidaz.worldradio"
         minSdk = 29
         targetSdk = 36 // Play: naujoms programoms ir atnaujinimams nuo 2026-08-31 – 36
-        versionCode = 37
-        versionName = "0.37"
+        versionCode = 38
+        versionName = "0.38"
         buildConfigField("String", "RELAY_BASE", "\"$relayBase\"")
         buildConfigField("String", "STORE", "\"$store\"")
     }
