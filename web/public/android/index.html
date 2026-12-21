@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RadioZA Android – atsisiųsti</title>
-<meta name="description" content="RadioZA Android programa: atsisiųsk naujausią versiją ir įdiek ant viršaus – mėgstamos išliks.">
+<meta name="description" content="RadioZA Android programa: atsisiųsk iš GitHub arba įdiek per Obtainium. Get the RadioZA app from GitHub or Obtainium.">
 <meta name="theme-color" content="#121212">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- Atskiras paprastas puslapis (be web grotuvo karkaso) – veikia ir senose naršyklėse. Jį atidaro programa
-     paspaudus „Atnaujinti“ (android/…/Updates.kt). Duomenys – /android/latest.json (page.js). -->
+     paspaudus „Atnaujinti“ (android/…/Updates.kt). APK – tik GitHub'e; tas pats turinys – web/src/views/Android.svelte. -->
 <style>
   :root { color-scheme: dark; --bg: #121212; --card: #1e1e1e; --line: #2a2a2a; --text: #fff; --dim: #a7a7a7; --accent: #ff7a45; }
   * { box-sizing: border-box; }
@@ -18,16 +18,14 @@
   .logo svg { width: 52px; height: 52px; padding: 10px; border-radius: 14px; background: #1f4fd1; flex: none; }
   h1 { font-size: 36px; line-height: 1.1; margin: 0; letter-spacing: -0.5px; }
   h1 span { color: var(--accent); }
-  .ver { margin: 28px 0 0; padding: 18px; border-radius: 12px; background: var(--card); }
-  .ver small { display: block; color: var(--dim); font-size: 13px; text-transform: uppercase; letter-spacing: .08em; }
-  .ver b { display: block; font-size: 26px; margin: 2px 0 6px; }
-  .ver p { margin: 0; color: var(--dim); }
-  .dl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; background: var(--accent); color: #000;
+  .dl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 28px; background: var(--accent); color: #000;
         font-weight: 700; font-size: 18px; text-decoration: none; padding: 16px 24px; border-radius: 999px; }
   .dl:active { filter: brightness(.92); }
   .dl svg { width: 22px; height: 22px; }
   .meta { color: var(--dim); font-size: 13px; margin-top: 12px; text-align: center; }
-  .meta code { font-size: 11px; word-break: break-all; }
+  .lead { color: var(--dim); margin: 0 0 10px; }
+  ol a { color: var(--accent); font-weight: 700; }
+  section { margin-top: 44px; border-top: 1px solid var(--line); }
   h2 { font-size: 20px; margin: 36px 0 10px; }
   ol { padding-left: 22px; margin: 0; }
   ol li { margin: 6px 0; }
@@ -47,33 +45,44 @@
     <h1>Radio<span>ZA</span></h1>
   </a>
 
-  <div class="ver">
-    <small>Naujausia Android versija</small>
-    <b id="ver">RadioZA</b>
-    <p id="notes">Pasaulio radijas telefone ir Android Auto.</p>
-  </div>
-
-  <a class="dl" id="dl" href="/android/latest.json">
+  <a class="dl" href="https://github.com/edname/radioza/releases/latest">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>
     </svg>
-    <span id="dl-text">Atsisiųsti APK</span>
+    <span>Atsisiųsti iš GitHub · Download</span>
   </a>
-  <div class="meta" id="meta">Android 10 ar naujesnis.</div>
+  <div class="meta">Android 10 ar naujesnis · Android 10 or later</div>
 
-  <h2>Kaip įdiegti ar atnaujinti</h2>
+  <h2>Su Obtainium – lengvi atnaujinimai</h2>
+  <p class="lead">Rekomenduojame: Obtainium įdiegia RadioZA tiesiai iš GitHub ir praneša apie naujas versijas.</p>
   <ol>
-    <li>Paspausk „Atsisiųsti“ ir palauk, kol failas atsisiųs.</li>
-    <li>Atidaryk atsisiųstą failą (pranešimas arba „Atsisiuntimai“). Jei telefonas paklaus – leisk naršyklei diegti programas („Nežinomos programos“).</li>
-    <li>Paspausk „Įdiegti“ / „Atnaujinti“. Diegiama ant viršaus – mėgstamos ir grojaraščiai išlieka.</li>
+    <li>Telefone įsidiek <a href="https://github.com/ImranR98/Obtainium/releases/latest">Obtainium</a>.</li>
+    <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/edname/radioza">Pridėk RadioZA į Obtainium</a>.</li>
+    <li>Sąraše atidaryk RadioZA ir paspausk „Install“.</li>
   </ol>
-  <div class="note">Programa pati reguliariai tikrina, ar čia yra naujesnė versija: parodo pranešimą ir mygtuką pradžios ekrane, o paspaudus atidaro šį puslapį.</div>
+  <h2>Arba tik APK failas</h2>
+  <p class="lead">Atsisiųsk .apk iš GitHub ir atidaryk. Jei telefonas paklaus – leisk naršyklei diegti programas („Nežinomos programos“).</p>
+  <div class="note">Jei RadioZA jau turi, jos netrink: nauja versija diegiama ant viršaus, mėgstamos ir grojaraščiai išlieka.</div>
   <div class="note"><b>Android Auto:</b> ne iš „Play“ įdiegtos programos automobilio ekrane rodomos tik įjungus Android Auto nustatymuose
     kūrėjo režimą (10 kartų paspausti „Versija“) ir jame „Unknown sources“.</div>
+
+  <section lang="en">
+    <h2>With Obtainium – easy updates</h2>
+    <p class="lead">Recommended: Obtainium installs RadioZA straight from GitHub and tells you about new versions.</p>
+    <ol>
+      <li>On your phone, install <a href="https://github.com/ImranR98/Obtainium/releases/latest">Obtainium</a>.</li>
+      <li><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/edname/radioza">Add RadioZA to Obtainium</a>.</li>
+      <li>Open RadioZA in the list and tap “Install”.</li>
+    </ol>
+    <h2>Or just the APK file</h2>
+    <p class="lead">Download the .apk from GitHub and open it. If your phone asks, allow the browser to install apps (“Install unknown apps”).</p>
+    <div class="note">If you already have RadioZA, do not remove it: new versions install over the old one, keeping your favourites and playlists.</div>
+    <div class="note"><b>Android Auto:</b> apps not installed from Google Play only show on the car screen after you enable developer mode in
+      Android Auto settings (tap “Version” 10 times) and turn on “Unknown sources” there.</div>
+  </section>
 
   <a class="web" href="/">Klausyti naršyklėje – radioza.lt →</a>
   <footer>Stočių katalogas – <a href="https://www.radio-browser.info/" rel="noopener">Radio Browser</a>. Radijo stočių turinys priklauso jų savininkams.</footer>
 </main>
-<script src="/android/page.js"></script>
 </body>
 </html>

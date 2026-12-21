@@ -2,7 +2,7 @@
 
 World radio for the web, Android and Android Auto – with a server you can run yourself.
 
-[radioza.lt](https://radioza.lt) · [Android app](https://radioza.lt/android/) · [Run your own server](docs/selfhost.md)
+[radioza.lt](https://radioza.lt) · [Android app](#install-the-android-app) · [Run your own server](docs/selfhost.md)
 
 ![RadioZA web player](docs/img/web.jpg)
 
@@ -21,17 +21,19 @@ Most radio apps connect your phone straight to the station. RadioZA puts a small
 
 ## Install the Android app
 
-Android 10 or later. Download the APK from [GitHub releases](https://github.com/edname/radioza/releases/latest) or
-[radioza.lt](https://radioza.lt/android/) and open it. New versions install over the old one; favourites and playlists
-stay.
+Android 10 or later. The app is published only as [GitHub releases](https://github.com/edname/radioza/releases/latest).
 
-To get updates straight from GitHub, use [Obtainium](https://github.com/ImranR98/Obtainium):
+**With [Obtainium](https://github.com/ImranR98/Obtainium) (recommended).** It installs RadioZA straight from GitHub and
+tells you about new versions:
 
-1. In Obtainium, open **Add app**.
-2. Paste `https://github.com/edname/radioza` into **App source URL** and tap **Add**.
+1. Install [Obtainium](https://github.com/ImranR98/Obtainium/releases/latest) on your phone.
+2. [Add RadioZA to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/edname/radioza), or paste
+   `https://github.com/edname/radioza` into **Add app → App source URL**.
 3. Open RadioZA in the list and tap **Install**.
 
-If RadioZA is already installed, do not remove it first. Obtainium updates it in place.
+**By hand.** Download the APK from the [latest release](https://github.com/edname/radioza/releases/latest) and open it.
+
+If you already have RadioZA, do not remove it: new versions install over the old one, and favourites and playlists stay.
 
 ## Choose your server
 

@@ -36,15 +36,15 @@ cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug
 
 - The app contains no key: it opens a session with the server, like a browser.
 - `-Pradioza.base=https://radio.example.com` changes the default server of your build.
-- Your build is signed with your own key, so it cannot update an app installed from radioza.lt. Uninstall that first, or
+- Your build is signed with your own key, so it cannot update an app installed from our releases. Uninstall that first, or
   change `applicationId`. If you publish your own version, change it in any case.
 
 ### Releases
 
 Every version is a [GitHub release](https://github.com/edname/radioza/releases) with a tag (`v0.38`), notes and one APK,
 built from the tagged commit. Raise `versionCode` and `versionName` in `android/app/build.gradle.kts` and
-`RadioBrowser.USER_AGENT` first. The app looks for new versions in `https://radioza.lt/android/latest.json`, which points
-to the APK on GitHub and carries its SHA-256.
+`RadioBrowser.USER_AGENT` first. GitHub is the only place the app is published; Obtainium
+reads the same releases. `https://radioza.lt/android/latest.json` only tells installed apps that a new version exists.
 
 Android Auto can be tried on an emulator without a car:
 
