@@ -41,7 +41,8 @@ same stream (`server/same`). The lists then show one of them. The first check st
 
 ## Statistics and privacy
 
-- A listen counts after 10 minutes per day. Only daily totals per station are stored.
+- A listen counts after 10 minutes per day. Several connections of one listener to one station count as one. Only daily
+  totals per station are stored.
 - Listener ids are kept as hashes with a salt that is replaced every day.
 - `POST /v1/qos` collects start times and stalls per station, without listener ids.
 

@@ -61,9 +61,12 @@ type today struct {
 	Who   map[string]int64 `json:"who"`   // HMAC(klausytojas) → sekundės iš viso
 }
 
-type conn struct {
+// session – vienas klausytojas vienoje stotyje. Kelios jo jungtys vienu metu (persijungiant, keli langai) skaičiuojamos
+// kaip viena: laikas eina, kol atvira bent viena, todėl daug jungčių klausymo nepagreitina.
+type session struct {
 	listener, ip, station string
 	since                 time.Time
+	open                  int
 }
 
 // Stats – visos statistikos būsena; saugi naudoti iš kelių gijų.
@@ -73,7 +76,7 @@ type Stats struct {
 	days  map[string]day
 	folk  map[string]People // data → klausytojų skaičius
 	cur   today
-	conns map[*conn]struct{}
+	open  map[string]*session // klausytojas|stotis
 	dirty map[string]bool
 	meta  map[string]Count // naujausias pavadinimas ir šalis
 	top   map[string]cached
@@ -100,7 +103,7 @@ func New(cfg Config) *Stats {
 	if cfg.Log == nil {
 		cfg.Log = slog.New(slog.DiscardHandler)
 	}
-	return &Stats{cfg: cfg, days: map[string]day{}, folk: map[string]People{}, conns: map[*conn]struct{}{}, dirty: map[string]bool{},
+	return &Stats{cfg: cfg, days: map[string]day{}, folk: map[string]People{}, open: map[string]*session{}, dirty: map[string]bool{},
 		meta: map[string]Count{}, top: map[string]cached{}}
 }
 
@@ -108,9 +111,15 @@ func (s *Stats) date(t time.Time) string { return t.In(s.cfg.Loc).Format("2006-0
 
 // Start – klausytojas prisijungė prie stoties srauto. Grąžina funkciją, kurią reikia iškviesti atsijungus.
 func (s *Stats) Start(listener, ip, station, name, country string, now time.Time) (stop func(time.Time)) {
-	c := &conn{listener: listener, ip: ip, station: station, since: now}
+	key := listener + "|" + station
 	s.mu.Lock()
-	s.conns[c] = struct{}{}
+	c := s.open[key]
+	if c == nil {
+		c = &session{listener: listener, station: station, since: now}
+		s.open[key] = c
+	}
+	c.ip = ip
+	c.open++
 	if name != "" {
 		s.meta[station] = Count{Name: name, Country: country}
 	}
@@ -120,9 +129,9 @@ func (s *Stats) Start(listener, ip, station, name, country string, now time.Time
 		once.Do(func() {
 			s.mu.Lock()
 			defer s.mu.Unlock()
-			if _, ok := s.conns[c]; ok {
-				s.flush(c, t)
-				delete(s.conns, c)
+			s.flush(c, t)
+			if c.open--; c.open == 0 {
+				delete(s.open, key)
 			}
 		})
 	}
@@ -131,7 +140,7 @@ func (s *Stats) Start(listener, ip, station, name, country string, now time.Time
 // Tick – periodiškai (kas ~30 s): suskaičiuoja atvirų prisijungimų laiką ir įrašo pakeistas dienas.
 func (s *Stats) Tick(now time.Time) {
 	s.mu.Lock()
-	for c := range s.conns {
+	for _, c := range s.open {
 		s.flush(c, now)
 	}
 	s.mu.Unlock()
@@ -143,13 +152,13 @@ func (s *Stats) Close(now time.Time) {
 	s.Tick(now)
 }
 
-// flush – prisijungimo laikas nuo paskutinio skaičiavimo priskiriamas dabartinei parai. Kviesti su s.mu.
-func (s *Stats) flush(c *conn, now time.Time) {
+// flush – klausymo laikas nuo paskutinio skaičiavimo priskiriamas dabartinei parai. Kviesti su s.mu.
+func (s *Stats) flush(c *session, now time.Time) {
 	d := now.Sub(c.since)
-	c.since = now
 	if d <= 0 {
 		return
 	}
+	c.since = now
 	s.roll(now)
 	dd := s.dayOf(s.cur.Date)
 	cnt := dd[c.station]
@@ -326,7 +335,7 @@ func (s *Stats) Today() map[string]any {
 		l += c.Listens
 		sec += c.Seconds
 	}
-	return map[string]any{"date": s.cur.Date, "listens": l, "hours": float64(sec) / 3600, "stations": len(s.days[s.cur.Date]), "open": len(s.conns)}
+	return map[string]any{"date": s.cur.Date, "listens": l, "hours": float64(sec) / 3600, "stations": len(s.days[s.cur.Date]), "open": len(s.open)}
 }
 
 // People – klausytojų skaičius per paskutines n parų (data → skaičiai); /v1/stats.

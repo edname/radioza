@@ -50,12 +50,32 @@ func TestSplitConnectionsAddUp(t *testing.T) {
 	if got := top(t, s, "day", at(33)); len(got) != 1 || got[0].Listens != 1 {
 		t.Fatalf("4+4+3 min turi būti klausymas: %+v", got)
 	}
-	// Du prisijungimai vienu metu (pvz. persijungiant) – laikas sumuojasi, klausymas vis tiek vienas.
-	s.Start("b", "ip2", "st1", "", "", at(40))
-	s.Start("b", "ip2", "st1", "", "", at(40))
-	s.Tick(at(46))
-	if got := top(t, s, "day", at(46)); got[0].Listens != 2 {
-		t.Fatalf("b turėjo būti įskaitytas: %+v", got)
+}
+
+// Lygiagrečios jungtys laiko nedaugina: kitaip stotį į viršų iškeltų vienas žmogus, atidaręs ją dešimt kartų.
+func TestParallelConnectionsCountOnce(t *testing.T) {
+	s := New(Config{})
+	first := s.Start("b", "ip", "st1", "", "", at(0))
+	for range 40 {
+		s.Start("b", "ip", "st1", "", "", at(1))
+	}
+	short := s.Start("b", "ip", "st1", "", "", at(2))
+	short(at(3)) // trumpesnė jungtis neištrina to, ką skaičiuoja kitos
+	first(at(4))
+	s.Tick(at(9))
+	if got := top(t, s, "day", at(9)); len(got) != 0 {
+		t.Fatalf("praėjo tik 9 min: %+v", got)
+	}
+	s.Tick(at(10))
+	if got := top(t, s, "day", at(10)); len(got) != 1 || got[0].Listens != 1 || s.days["2026-12-04"]["st1"].Seconds != 600 {
+		t.Fatalf("laukta 1 klausymo ir 600 s: %+v", got)
+	}
+	// Kitas klausytojas ir kita stotis – atskirai.
+	s.Start("c", "ip2", "st1", "", "", at(10))
+	s.Start("b", "ip", "st2", "", "", at(10))
+	s.Tick(at(20))
+	if got := top(t, s, "day", at(20)); len(got) != 2 || got[0].Listens != 2 || got[1].Listens != 1 {
+		t.Fatalf("%+v", got)
 	}
 }
 
