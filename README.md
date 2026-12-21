@@ -19,6 +19,20 @@ Most radio apps connect your phone straight to the station. RadioZA puts a small
 - **Repairs difficult streams.** HLS becomes a plain stream; connections that freeze are replaced and stitched together.
 - **Hides what does not work.** Dead stations and duplicates of the same radio disappear from the lists.
 
+## Install the Android app
+
+Android 10 or later. Download the APK from [GitHub releases](https://github.com/edname/radioza/releases/latest) or
+[radioza.lt](https://radioza.lt/android/) and open it. New versions install over the old one; favourites and playlists
+stay.
+
+To get updates straight from GitHub, use [Obtainium](https://github.com/ImranR98/Obtainium):
+
+1. In Obtainium, open **Add app**.
+2. Paste `https://github.com/edname/radioza` into **App source URL** and tap **Add**.
+3. Open RadioZA in the list and tap **Install**.
+
+If RadioZA is already installed, do not remove it first. Obtainium updates it in place.
+
 ## Choose your server
 
 The app and the website use radioza.lt by default. In the Android app, **Settings → Server** lets you pick:
